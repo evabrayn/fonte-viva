@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonte Viva · usar com as minhas fontes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonte-viva.css">
+</head>
+<body>
+<div class="brand"><a class="home" href="index.html"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="fvW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#10b981"/></linearGradient><radialGradient id="fvG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a7f3d0" stop-opacity=".9"/><stop offset="1" stop-color="#a7f3d0" stop-opacity="0"/></radialGradient></defs><rect width="64" height="64" rx="16" fill="#0b2545"/><path d="M12 30 V45 A20 7 0 0 0 52 45 V30" fill="#123c69" stroke="#93c5fd" stroke-width="2.4"/><path d="M12 37 A20 7 0 0 0 52 37 M12 41.5 A20 7 0 0 0 52 41.5" fill="none" stroke="#93c5fd" stroke-opacity=".35" stroke-width="1.4"/><path d="M20 33.5 V39" stroke="#93c5fd" stroke-opacity=".45" stroke-width="1.3"/><path d="M32 35.5 V41" stroke="#93c5fd" stroke-opacity=".45" stroke-width="1.3"/><path d="M44 33.5 V39" stroke="#93c5fd" stroke-opacity=".45" stroke-width="1.3"/><path d="M26 40 V45" stroke="#93c5fd" stroke-opacity=".45" stroke-width="1.3"/><path d="M38 40 V45" stroke="#93c5fd" stroke-opacity=".45" stroke-width="1.3"/><ellipse cx="32" cy="30" rx="20" ry="7" fill="url(#fvW)" stroke="#93c5fd" stroke-width="2.4"/><ellipse cx="32" cy="30" rx="11" ry="3.6" fill="none" stroke="#ecfdf5" stroke-opacity=".55" stroke-width="1.3"/><path d="M32 28.5 V25.5 M27.5 27.5 L26.5 25 M36.5 27.5 L37.5 25" stroke="#a7f3d0" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".8"/><circle cx="32" cy="15" r="11" fill="url(#fvG)"/><circle cx="32" cy="15" r="7.5" fill="#34d399" stroke="#ecfdf5" stroke-width="1.3"/><circle cx="32" cy="15" r="4.6" fill="none" stroke="#065f46" stroke-opacity=".55" stroke-width="1.1"/><path d="M29.6 12.6 A3.4 3.4 0 0 1 33.6 11.9" fill="none" stroke="#ecfdf5" stroke-opacity=".8" stroke-width="1" stroke-linecap="round"/></svg>Fonte Viva</a>
+<nav><a href="index.html">Início</a><a href="exemplo.html">Exemplo</a><a href="app.html">Usar com as minhas fontes</a></nav></div>
+<main id="story"><section class="inicio">
+<h1>Monte o retrato de quem você cita</h1>
+<p class="lead">Tudo acontece no seu navegador: nada do que você cola sai desta página nem é guardado em servidor.</p>
+<label for="nome">Nome da pessoa autora</label>
+<input id="nome" type="text" placeholder="Ex.: Gabriela Lotta">
+<label for="perfil">Perfil do Google Scholar, copiado e colado</label>
+<ol class="passos"><li>Abra o perfil da pessoa no Google Scholar e clique em "Mostrar mais" até a lista acabar.</li>
+<li>Selecione tudo da página (Ctrl+A ou Cmd+A), copie e cole aqui.</li></ol>
+<textarea id="perfil" rows="8" placeholder="Cole aqui a página inteira do perfil"></textarea>
+<label for="escopoIn">Escopo do seu projeto: um eixo por linha</label>
+<p class="note">Formato: <b>Eixo: termo; termo; termo</b>. Os termos são procurados no título das obras, sem acento e sem diferença de maiúsculas. Escreva pedaços de palavras (ex.: "discricion" pega discricionariedade e discricionário) e inclua os termos em inglês.</p>
+<textarea id="escopoIn" rows="7"></textarea>
+<p><button id="go">Montar o retrato</button> <span id="msg" class="erro"></span></p>
+<p class="note">Quer ver antes como fica? <a href="exemplo.html">Abra o exemplo</a>.</p>
+</section></main>
+<script src="assets/fonte-viva.js"></script>
+<script>
+{const $=s=>document.querySelector(s);
+$('#escopoIn').placeholder='Ex.:\nDiscricionariedade: discricion; discretion; autonomia\nDesigualdades: desigualdad; inequalit; vulnerab\nTecnologia e governo digital: digital; tecnolog; algorit; screen-level';
+$('#go').onclick=()=>{const recs=FonteViva.parseScholar($('#perfil').value);
+  if(recs.length<3){$('#msg').textContent='Não reconheci o perfil do Scholar. Confira se copiou a página inteira, com a coluna "Ano".';return}
+  if(!$('#escopoIn').value.includes(':')){$('#msg').textContent='Escreva ao menos um eixo no formato Eixo: termo; termo.';return}
+  FonteViva.montar(recs,{fonte:'perfil do Google Scholar colado em '+new Date().toLocaleDateString('pt-BR'),nome:$('#nome').value.trim(),escopo:$('#escopoIn').value});
+  window.scrollTo({top:0})};}
+</script>
+</body>
+</html>
