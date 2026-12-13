@@ -14,7 +14,7 @@ cruza com o escopo da sua tese, dissertação ou artigo e devolve duas coisas:
 - **Gerar os eixos com uma IA**: um prompt pronto lê o seu trabalho e devolve os eixos e termos de busca no formato da Fonte Viva, com atalhos para abrir no ChatGPT ou no Claude.
 - **Escopo tolerante**: a resposta da IA pode ser colada como vem.
 
-Ideia, prompt e protótipo de **Jonas Poli**. Detalhes em [CHANGELOG.md](CHANGELOG.md).
+O prompt de geração dos eixos e a busca de autor no Google Acadêmico foram sugeridos por **Jonas Poli**. Detalhes em [CHANGELOG.md](CHANGELOG.md).
 
 ## Princípios
 
@@ -54,8 +54,8 @@ Veja [COMO-PUBLICAR.md](COMO-PUBLICAR.md). Em resumo: faça um *fork*, ligue o G
 
 ## Créditos
 
-- **Samirian Grimberg**: concepção, curadoria e desenvolvimento, em parceria com Claude (Anthropic).
-- **Jonas Poli**: proposta da versão 2.0, com o prompt que gera eixos e termos a partir do trabalho e o protótipo da busca de autor no Google Acadêmico.
+- **Samirian Grimberg**: autora da Fonte Viva (ideia, concepção, curadoria e desenvolvimento), em parceria com Claude (Anthropic).
+- **Jonas Poli**: sugestão de melhoria incorporada na versão 2.0: o prompt que gera eixos e termos a partir do trabalho e o protótipo da busca de autor no Google Acadêmico.
 
 Quer sugerir uma melhoria? Abra uma *issue*: as contribuições aceitas entram aqui.
 
