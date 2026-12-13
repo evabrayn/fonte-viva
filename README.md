@@ -8,6 +8,14 @@ cruza com o escopo da sua tese, dissertação ou artigo e devolve duas coisas:
 1. **Um retrato da produção em cenas de dados**: ritmo ano a ano, obras mais citadas, quando cada eixo do seu projeto aparece na obra, parcerias e onde a obra toca (ou não toca) o seu projeto.
 2. **Uma lista curta do que ler, e por quê**: cada obra recebe nota em aderência ao escopo, atualidade e centralidade (citações por ano). Você mexe nos pesos e nos termos, e a lista se refaz.
 
+## Novidades da versão 2.0
+
+- **Procurar no Google Acadêmico** a partir do nome da pessoa autora.
+- **Gerar os eixos com uma IA**: um prompt pronto lê o seu trabalho e devolve os eixos e termos de busca no formato da Fonte Viva, com atalhos para abrir no ChatGPT ou no Claude.
+- **Escopo tolerante**: a resposta da IA pode ser colada como vem.
+
+Ideia, prompt e protótipo de **Jonas Poli**. Detalhes em [CHANGELOG.md](CHANGELOG.md).
+
 ## Princípios
 
 - **Só as suas fontes.** Nada é buscado por conta própria: entra só o que você cola.
@@ -31,6 +39,7 @@ cruza com o escopo da sua tese, dissertação ou artigo e devolve duas coisas:
 | `assets/fonte-viva.js` | O motor: leitura do perfil, cenas, gráficos e curadoria |
 | `assets/fonte-viva.css` | O visual |
 | `COMO-PUBLICAR.md` | Como publicar a sua versão no GitHub Pages |
+| `CHANGELOG.md` | Histórico de versões |
 
 ## Publicar a sua versão
 
@@ -42,6 +51,13 @@ Veja [COMO-PUBLICAR.md](COMO-PUBLICAR.md). Em resumo: faça um *fork*, ligue o G
 - As contagens de citação são as do Scholar no dia da cópia.
 - A junção de coautorias por sobrenome e inicial pode unir homônimos.
 - O formato da página do Scholar pode mudar; se a leitura falhar, abra uma *issue* com um trecho do texto colado.
+
+## Créditos
+
+- **Samirian Grimberg**: concepção, curadoria e desenvolvimento, em parceria com Claude (Anthropic).
+- **Jonas Poli**: proposta da versão 2.0, com o prompt que gera eixos e termos a partir do trabalho e o protótipo da busca de autor no Google Acadêmico.
+
+Quer sugerir uma melhoria? Abra uma *issue*: as contribuições aceitas entram aqui.
 
 ## Licenças
 
