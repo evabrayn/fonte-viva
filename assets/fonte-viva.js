@@ -15,7 +15,8 @@ const fmtName=n=>String(n).trim().split(/\s+/).map(w=>w===w.toUpperCase()&&w.len
 
 // Eixos do projeto: vêm do escopo escrito por quem usa (um eixo por linha, "Eixo: termo; termo").
 // Cada obra é ligada a um eixo quando algum termo aparece no título (sem acento, sem maiúsculas).
-const eixosDe=txt=>String(txt||'').split('\n').map(l=>{const i=l.indexOf(':');return i<0?null:{k:l.slice(0,i).trim(),t:l.slice(i+1).split(';').map(x=>norm(x).trim()).filter(Boolean)}}).filter(e=>e&&e.k&&e.t.length);
+// Aceita também a saída de uma IA: ignora marcadores (-, *, 1.), negrito e o ponto final do último termo.
+const eixosDe=txt=>String(txt||'').split('\n').map(l=>{l=l.replace(/[*_`#]/g,'');const i=l.indexOf(':');return i<0?null:{k:l.slice(0,i).replace(/^[\s\-•\d.)]+/,'').trim(),t:l.slice(i+1).split(';').map(x=>norm(x).trim().replace(/[.,]+$/,'').trim()).filter(Boolean)}}).filter(e=>e&&e.k&&e.t.length);
 const tocam=(e,n)=>e.t.some(t=>n.includes(t));
 let ESCOPO='';
 const temasDe=t=>{const n=norm(t);return eixosDe(ESCOPO).filter(e=>tocam(e,n)).map(e=>e.k)};

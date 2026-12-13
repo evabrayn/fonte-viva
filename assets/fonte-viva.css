@@ -62,3 +62,6 @@ button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 18px;border-ra
 .inicio .passos{color:var(--soft);font-size:15px;margin:6px 0 0;padding-left:20px}
 .inicio button{margin-top:22px}
 .inicio .erro{color:#c2410c;font-weight:600}
+.inicio .sec{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:8px;font:600 15px Inter,sans-serif;text-decoration:none;margin-top:10px;background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.inicio details.ia{margin:10px 0 12px;padding:4px 14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--alt)}
+.inicio details.ia textarea{font-size:13.5px;color:var(--soft)}
