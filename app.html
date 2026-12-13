@@ -16,12 +16,19 @@
 <p class="lead">Tudo acontece no seu navegador: nada do que você cola sai desta página nem é guardado em servidor.</p>
 <label for="nome">Nome da pessoa autora</label>
 <input id="nome" type="text" placeholder="Ex.: Gabriela Lotta">
+<p><button type="button" id="scholar" class="sec">Procurar no Google Acadêmico</button></p>
 <label for="perfil">Perfil do Google Scholar, copiado e colado</label>
-<ol class="passos"><li>Abra o perfil da pessoa no Google Scholar e clique em "Mostrar mais" até a lista acabar.</li>
+<ol class="passos"><li>Abra o perfil da pessoa no Google Scholar (o botão acima procura pelo nome) e clique em "Mostrar mais" até a lista acabar.</li>
 <li>Selecione tudo da página (Ctrl+A ou Cmd+A), copie e cole aqui.</li></ol>
 <textarea id="perfil" rows="8" placeholder="Cole aqui a página inteira do perfil"></textarea>
 <label for="escopoIn">Escopo do seu projeto: um eixo por linha</label>
 <p class="note">Formato: <b>Eixo: termo; termo; termo</b>. Os termos são procurados no título das obras, sem acento e sem diferença de maiúsculas. Escreva pedaços de palavras (ex.: "discricion" pega discricionariedade e discricionário) e inclua os termos em inglês.</p>
+<details class="ia"><summary>Não tem os eixos ainda? Gere com uma IA a partir do seu trabalho</summary>
+<p class="note">Leve o prompt abaixo a uma IA de sua escolha, junto com o seu trabalho ou projeto (PDF ou texto), e cole a resposta no campo do escopo. Revise os termos antes de usar: a IA propõe, você decide.</p>
+<textarea id="prompt" rows="9" readonly>Analise integralmente o trabalho acadêmico ou projeto de pesquisa que será anexado, independentemente da área do conhecimento, do tema, do nível acadêmico ou da metodologia utilizada. Identifique seus principais eixos temáticos, conceitos centrais, objetos de estudo, abordagens teóricas, metodológicas e técnicas, quando pertinentes. Para cada eixo, estabeleça um conjunto de termos de busca que permita localizar outras produções científicas relacionadas ao trabalho. Considere que o sistema realiza buscas por fragmentos de palavras exclusivamente nos títulos das obras, ignorando acentos e diferenças entre maiúsculas e minúsculas. Inclua termos em português e inglês e, quando pertinente, em outros idiomas. Utilize sinônimos, variantes terminológicas, expressões compostas e fragmentos de palavras capazes de abranger diferentes flexões. Evite siglas isoladas ambíguas, termos excessivamente genéricos, redundâncias e fragmentos que possam gerar falsos positivos. Não use nomes próprios de pessoas (autores, teóricos ou pesquisadores) como termos de busca: represente cada autor pelos conceitos e teorias que ele formulou. Determine dinamicamente a quantidade de eixos e termos conforme a natureza, a abrangência e a complexidade do trabalho, sem impor categorias predefinidas. Priorize a relevância científica e o equilíbrio entre abrangência e precisão das buscas. Não invente eixos sem relação com o conteúdo analisado. Utilize exclusivamente o seguinte formato: Nome do eixo: termo; termo; termo. Apresente um eixo por linha, sem linhas em branco. Não inclua introdução, comentários, explicações, justificativas, numeração, referências, conclusões, Markdown ou blocos de código. Retorne exclusivamente os eixos temáticos e seus respectivos termos de busca, prontos para copiar e colar. Caso nenhum documento tenha sido anexado, solicite apenas o envio do trabalho.</textarea>
+<p><button type="button" id="copiar" class="sec">Copiar prompt</button> <a class="sec" id="abrirGPT" target="_blank" rel="noopener noreferrer">Abrir no ChatGPT com o prompt</a> <a class="sec" id="abrirClaude" target="_blank" rel="noopener noreferrer">Abrir no Claude com o prompt</a> <span id="copiado" class="note" aria-live="polite"></span></p>
+<p class="note">Os botões "Abrir" já levam o prompt escrito: anexe o seu trabalho na conversa e envie. Nada passa por esta página.</p>
+</details>
 <textarea id="escopoIn" rows="7"></textarea>
 <p><button id="go">Montar o retrato</button> <span id="msg" class="erro"></span></p>
 <p class="note">Quer ver antes como fica? <a href="exemplo.html">Abra o exemplo</a>.</p>
@@ -30,6 +37,19 @@
 <script>
 {const $=s=>document.querySelector(s);
 $('#escopoIn').placeholder='Ex.:\nDiscricionariedade: discricion; discretion; autonomia\nDesigualdades: desigualdad; inequalit; vulnerab\nTecnologia e governo digital: digital; tecnolog; algorit; screen-level';
+// Busca de autor no Google Acadêmico: abre o perfil direto quando o ID é conhecido; senão, a busca por nome.
+const SCHOLAR='https://scholar.google.com.br/citations',PERFIS={'bruno latour':'UGExVaoAAAAJ'};
+$('#scholar').onclick=()=>{const nome=$('#nome').value.trim();
+  if(!nome){$('#msg').textContent='Escreva o nome da pessoa autora para procurar.';$('#nome').focus();return}
+  $('#msg').textContent='';
+  const id=PERFIS[nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ')];
+  const q=new URLSearchParams({hl:'pt-BR'});
+  if(id)q.set('user',id);else{q.set('view_op','search_authors');q.set('mauthors',nome)}
+  window.open(SCHOLAR+'?'+q,'_blank','noopener,noreferrer')};
+{const q=encodeURIComponent($('#prompt').value);$('#abrirGPT').href='https://chatgpt.com/?q='+q;$('#abrirClaude').href='https://claude.ai/new?q='+q}
+$('#copiar').onclick=async()=>{const t=$('#prompt');
+  try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}
+  $('#copiado').textContent='Prompt copiado.'};
 $('#go').onclick=()=>{const recs=FonteViva.parseScholar($('#perfil').value);
   if(recs.length<3){$('#msg').textContent='Não reconheci o perfil do Scholar. Confira se copiou a página inteira, com a coluna "Ano".';return}
   if(!$('#escopoIn').value.includes(':')){$('#msg').textContent='Escreva ao menos um eixo no formato Eixo: termo; termo.';return}
